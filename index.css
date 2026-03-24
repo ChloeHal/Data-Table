@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+html, body, #root {
+  min-height: 100%;
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+html.dark, html.dark body, html.dark #root {
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+/* Guard hover effects on touch devices */
+@media (hover: none) {
+  .touch-no-hover:hover {
+    background-color: inherit !important;
+  }
+}
+
+/* Disable all animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
